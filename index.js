@@ -3,10 +3,10 @@ const app = express();
 
 app.use(express.json());
 
-const USER_FULL_NAME = 'suraj_shandilya'; // lowercase with underscore
+const USER_FULL_NAME = 'suraj_shandilya'; 
 const DOB_DDMMYYYY = '13102004';
 const USER_ID = `${USER_FULL_NAME}_${DOB_DDMMYYYY}`;
-const EMAIL = 'shandilyasuraj98@gmail.com'; // TODO: replace with actual email
+const EMAIL = 'shandilyasuraj98@gmail.com'; 
 const ROLL = '22BEC0204';
 
 function isNumericString(s) {
@@ -69,23 +69,21 @@ app.post('/bfhl', (req, res) => {
 
       if (isAlphabeticString(s)) {
         alphabets.push(s.toUpperCase());
-        // collect individual characters for concat_string
+        
         for (const ch of s) alphabetChars.push(ch);
         continue;
       }
 
-      // everything else as special chars (character by character if single-char symbols;
-      // push the whole token to match examples where e.g., "&", "-", "*" are individual entries)
+      
       if (s.length === 1) {
         special_characters.push(s);
       } else {
-        // For multi-char mixed tokens (e.g., "a1", "abc!", "3.5"), push each non-alnum char individually
-        // and keep the token as special to preserve clarity; the problem statement expects specials bucket.
+        
         special_characters.push(s);
       }
     }
 
-    // Build concat string: reverse order of collected alphabetical characters from input
+    
     const reversedChars = alphabetChars.reverse().join('');
     const concat_string = toAlternatingCaps(reversedChars);
 
